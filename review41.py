@@ -2,7 +2,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-import re, subprocess, sys
+import re, subprocess, sys, json
+lock = json.loads(Path("source-lock.json").read_text(encoding="utf-8-sig"))
 
 class Review(HTMLParser):
     def __init__(self):
@@ -39,6 +40,7 @@ for name in ("loop", "memory", "personal", "data", "coding"):
         if parts.scheme:
             assert parts.scheme == "https"
             if parts.netloc == "github.com":
+                assert href.split("#")[0] in lock, href
                 assert re.search(r"/blob/[0-9a-f]{40}/.+#L[1-9]\d*-L\d+", href), href
         elif parts.path:
             assert (root / parts.path).is_file(), href

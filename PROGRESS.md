@@ -1,6 +1,6 @@
-# V4.1 研究课候选
+# V4.1 · 等待标杆反馈
 
-五章本地测试完成，等待 Pages 核对。见 COURSE_AUDIT.md 与 COURSE_GRAPH.md。未获用户确认前暂停批量改写。
+第一轮 Pages #8 已验证五章导航。第二轮修订源码链接与锁定文件。见 COURSE_REVIEW.md、COURSE_AUDIT.md 和 COURSE_GRAPH.md。尚无第二评审人签字，不推进其他课程改写。
 
 # 2026-12-15 · V4 短课上线
 

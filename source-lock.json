@@ -1,0 +1,20 @@
+{
+  "https://github.com/langchain-ai/langgraph/blob/c129de8fb64a6020ee5b52fd30d308a433089e1e/libs/langgraph/langgraph/pregel/_loop.py": "426258c00519c85ecd60a2837492b3f113ba56f0",
+  "https://github.com/openai/openai-agents-python/blob/fc262f6f8ea2ad39d6f356f6a8149f5eb5da6ad3/src/agents/run.py": "8cfc3e79dd1cc80966910cac0fc2624a15a8dcab",
+  "https://github.com/huggingface/smolagents/blob/0d5bf340c2799e5c8954d69b5760b9126f2041ff/src/smolagents/agents.py": "407cabacf9038987a77f669b4d48260167f00ea0",
+  "https://github.com/pydantic/pydantic-ai/blob/5750cd69b8eab08a4b818dbf7e908ae4d069ef34/pydantic_ai_slim/pydantic_ai/_agent_graph.py": "d4328f712d33a5be96a69af1922cffa70a99b275",
+  "https://github.com/browser-use/browser-use/blob/b9e14693e63f32154d30ba1959d7f83ac35800ab/browser_use/agent/service.py": "751fac2342c84087ac7428a34d08fe1abcc72687",
+  "https://github.com/letta-ai/letta/blob/2faff57069bf67e1f6cd646fc3bad2b72ed6c1ae/letta/schemas/block.py": "25e84b7da694574c117dee02e932763420c59630",
+  "https://github.com/letta-ai/letta/blob/2faff57069bf67e1f6cd646fc3bad2b72ed6c1ae/letta/schemas/memory.py": "9084006dbe43454885685f0f1762b2f1514c7b66",
+  "https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/mem0/memory/main.py": "07326f4546c20bb8dfa6a0762e0bcdd114f6b657",
+  "https://github.com/getzep/graphiti/blob/f4f26c2afb84049aa250876a439b746616dceb68/graphiti_core/graphiti.py": "9b29d207a100d91e6667f03ee1c07f2143cbfe80",
+  "https://github.com/google/adk-python/blob/c8e616b140cdbd3b096571cd01aded3b711797fe/src/google/adk/runners.py": "fbe191c1052e18ae582854444807012b3a8ee046",
+  "https://github.com/temporalio/sdk-python/blob/ec3dab32cfb13a70eb6d690aeb3c47e9e9d82c48/temporalio/worker/_workflow_instance.py": "c9f6957194ea198da1e94aa930cb3b3f20a860dc",
+  "https://github.com/microsoft/autogen/blob/8390985108cb1e3881f5f7297765758d8ad2540c/python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_base_group_chat.py": "60f222912387d37be37f457ad486d51060255966",
+  "https://github.com/dbt-labs/metricflow/blob/4dd212bdeac462b70c968410666d0f3ffc815ce8/metricflow/engine/metricflow_engine.py": "45e5a006f3e56a328f9342c5baf3f856e62bf6b4",
+  "https://github.com/langfuse/langfuse-python/blob/45e9ccecddb923287b04b00232552bbfbe4d02bd/langfuse/_client/client.py": "b424ffa84b4092473891e5618057bfec6ab218da",
+  "https://github.com/openai/codex/blob/74d685f14c11ba00b6e2b53e727348cf23be168d/codex-rs/core/src/tasks/regular.rs": "2ed7716d2b54145a7f9a22732914a5eb76db08a3",
+  "https://github.com/openai/codex/blob/74d685f14c11ba00b6e2b53e727348cf23be168d/codex-rs/core/src/session/turn.rs": "3ed8609bb6f252b2b3b6ea183e2342a00bbea763",
+  "https://github.com/anthropics/claude-agent-sdk-python/blob/a627e7dbe692a7a6fbd033c2dcc302d7ef3cedd4/src/claude_agent_sdk/client.py": "0c962db97c17bf14bf3ed5998bc2d73de7db99f9",
+  "https://github.com/OpenHands/software-agent-sdk/blob/4328dbc281dc2436c4752ceb86af44690a0706b4/openhands-sdk/openhands/sdk/agent/agent.py": "be7100512559002a6a62be5ee911171217acd5ba"
+}

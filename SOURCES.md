@@ -1,3 +1,46 @@
+# 4.1 固定版本索引
+
+2026-12-15 研究。source-lock.json 记录从 GitHub 按提交读取的源文件及其文件对象指纹。提交编号用于链接，文件指纹仅用于校验。页面中的 25 个行号入口对应 18 个文件，未宣称所有仓库均已全量部署。
+
+- [langchain-ai/langgraph @ c129de8fb64a6020ee5b52fd30d308a433089e1e/libs/langgraph/langgraph/pregel/_loop.py](https://github.com/langchain-ai/langgraph/blob/c129de8fb64a6020ee5b52fd30d308a433089e1e/libs/langgraph/langgraph/pregel/_loop.py)
+- [openai/openai-agents-python @ fc262f6f8ea2ad39d6f356f6a8149f5eb5da6ad3/src/agents/run.py](https://github.com/openai/openai-agents-python/blob/fc262f6f8ea2ad39d6f356f6a8149f5eb5da6ad3/src/agents/run.py)
+- [huggingface/smolagents @ 0d5bf340c2799e5c8954d69b5760b9126f2041ff/src/smolagents/agents.py](https://github.com/huggingface/smolagents/blob/0d5bf340c2799e5c8954d69b5760b9126f2041ff/src/smolagents/agents.py)
+- [pydantic/pydantic-ai @ 5750cd69b8eab08a4b818dbf7e908ae4d069ef34/pydantic_ai_slim/pydantic_ai/_agent_graph.py](https://github.com/pydantic/pydantic-ai/blob/5750cd69b8eab08a4b818dbf7e908ae4d069ef34/pydantic_ai_slim/pydantic_ai/_agent_graph.py)
+- [browser-use/browser-use @ b9e14693e63f32154d30ba1959d7f83ac35800ab/browser_use/agent/service.py](https://github.com/browser-use/browser-use/blob/b9e14693e63f32154d30ba1959d7f83ac35800ab/browser_use/agent/service.py)
+- [letta-ai/letta @ 2faff57069bf67e1f6cd646fc3bad2b72ed6c1ae/letta/schemas/block.py](https://github.com/letta-ai/letta/blob/2faff57069bf67e1f6cd646fc3bad2b72ed6c1ae/letta/schemas/block.py)
+- [letta-ai/letta @ 2faff57069bf67e1f6cd646fc3bad2b72ed6c1ae/letta/schemas/memory.py](https://github.com/letta-ai/letta/blob/2faff57069bf67e1f6cd646fc3bad2b72ed6c1ae/letta/schemas/memory.py)
+- [mem0ai/mem0 @ 50d6f4435b39a94fcc410fc25b45e237849d3bc5/mem0/memory/main.py](https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/mem0/memory/main.py)
+- [getzep/graphiti @ f4f26c2afb84049aa250876a439b746616dceb68/graphiti_core/graphiti.py](https://github.com/getzep/graphiti/blob/f4f26c2afb84049aa250876a439b746616dceb68/graphiti_core/graphiti.py)
+- [google/adk-python @ c8e616b140cdbd3b096571cd01aded3b711797fe/src/google/adk/runners.py](https://github.com/google/adk-python/blob/c8e616b140cdbd3b096571cd01aded3b711797fe/src/google/adk/runners.py)
+- [temporalio/sdk-python @ ec3dab32cfb13a70eb6d690aeb3c47e9e9d82c48/temporalio/worker/_workflow_instance.py](https://github.com/temporalio/sdk-python/blob/ec3dab32cfb13a70eb6d690aeb3c47e9e9d82c48/temporalio/worker/_workflow_instance.py)
+- [microsoft/autogen @ 8390985108cb1e3881f5f7297765758d8ad2540c/python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_base_group_chat.py](https://github.com/microsoft/autogen/blob/8390985108cb1e3881f5f7297765758d8ad2540c/python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_base_group_chat.py)
+- [dbt-labs/metricflow @ 4dd212bdeac462b70c968410666d0f3ffc815ce8/metricflow/engine/metricflow_engine.py](https://github.com/dbt-labs/metricflow/blob/4dd212bdeac462b70c968410666d0f3ffc815ce8/metricflow/engine/metricflow_engine.py)
+- [langfuse/langfuse-python @ 45e9ccecddb923287b04b00232552bbfbe4d02bd/langfuse/_client/client.py](https://github.com/langfuse/langfuse-python/blob/45e9ccecddb923287b04b00232552bbfbe4d02bd/langfuse/_client/client.py)
+- [openai/codex @ 74d685f14c11ba00b6e2b53e727348cf23be168d/codex-rs/core/src/tasks/regular.rs](https://github.com/openai/codex/blob/74d685f14c11ba00b6e2b53e727348cf23be168d/codex-rs/core/src/tasks/regular.rs)
+- [openai/codex @ 74d685f14c11ba00b6e2b53e727348cf23be168d/codex-rs/core/src/session/turn.rs](https://github.com/openai/codex/blob/74d685f14c11ba00b6e2b53e727348cf23be168d/codex-rs/core/src/session/turn.rs)
+- [anthropics/claude-agent-sdk-python @ a627e7dbe692a7a6fbd033c2dcc302d7ef3cedd4/src/claude_agent_sdk/client.py](https://github.com/anthropics/claude-agent-sdk-python/blob/a627e7dbe692a7a6fbd033c2dcc302d7ef3cedd4/src/claude_agent_sdk/client.py)
+- [OpenHands/software-agent-sdk @ 4328dbc281dc2436c4752ceb86af44690a0706b4/openhands-sdk/openhands/sdk/agent/agent.py](https://github.com/OpenHands/software-agent-sdk/blob/4328dbc281dc2436c4752ceb86af44690a0706b4/openhands-sdk/openhands/sdk/agent/agent.py)
+
+## 论文、文档与开发记录
+
+- <https://arxiv.org/abs/2210.03629>
+- <https://arxiv.org/abs/2310.08560>
+- <https://arxiv.org/abs/2504.19413>
+- <https://arxiv.org/abs/2501.13956>
+- <https://openai.com/index/introducing-chatgpt-pulse/>
+- <https://openai.com/index/inside-our-in-house-data-agent/>
+- <https://openai.com/index/harness-engineering/>
+- <https://openai.com/index/shipping-sora-for-android-with-codex/>
+- <https://claude.com/customers/rakuten>
+- <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents>
+- <https://arxiv.org/abs/2410.10813>
+- <https://a2a-protocol.org/latest/specification/>
+- <https://docs.getdbt.com/docs/build/semantic-models>
+- <https://developers.openai.com/api/docs/guides/function-calling/>
+- <https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk>
+- <https://developers.openai.com/codex/guides/agents-md/>
+- <https://code.claude.com/docs/en/hooks>
+
 # 课程证据索引
 
 2026-12-15 版。链接指向论文、协议、工程披露、帮助中心与产品记录。商业假设、数字算例、演示架构均为教学设计。案例按不同问题复用，不代表 60 个独立产品。
