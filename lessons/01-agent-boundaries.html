@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 实战课 · 01 先划边界，再写循环</title>
+<style>
+:root{color-scheme:light;--paper:#f5f4ee;--white:#fffefa;--ink:#173028;--dim:#53635b;--lime:#d8f480;--edge:#d6ddd4;--green:#204d3b;--sun:#f4e7bf}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.74 system-ui,"Microsoft YaHei",sans-serif}a{color:var(--green);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #9e6811;outline-offset:4px}.wrap{max-width:1096px;margin:auto;padding:0 26px}header{background:#132d24;color:#fff;border-bottom:6px solid var(--lime);position:relative;overflow:hidden}header:after{content:"";width:460px;height:460px;border:1px solid #527057;border-radius:50%;position:absolute;right:-210px;top:-160px;box-shadow:0 0 0 36px #294739,0 0 0 72px #203d31;pointer-events:none}.hero{padding-top:40px;padding-bottom:48px;position:relative;z-index:1}.eyebrow,.num{letter-spacing:.14em;font:700 12px/1.5 ui-monospace,monospace}.eyebrow{color:var(--lime)}h1{font-size:clamp(36px,7vw,74px);line-height:1.13;letter-spacing:-.055em;margin:16px 0 14px}h2{font-size:clamp(24px,4vw,38px);line-height:1.25;margin:4px 0 16px;letter-spacing:-.04em}h3{line-height:1.35;margin:0 0 7px}.hero p{max-width:690px;margin:0;color:#e3ece4}.badge{display:inline-block;border:1px solid #748779;border-radius:999px;padding:3px 11px;font-size:12px;margin-top:18px;margin-right:6px}.nav{display:flex;flex-wrap:wrap;gap:14px 22px;padding:15px 0;border-bottom:1px solid var(--edge);font-size:14px}.nav a{text-decoration:none;font-weight:700}.nav a:hover{text-decoration:underline}section{padding:34px 0;border-bottom:1px solid var(--edge)}.num{color:var(--green)}.muted{color:var(--dim)}.grid{display:grid;gap:13px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.08fr .92fr}.card,.lab,.flow{background:var(--white);border:1px solid var(--edge);border-radius:14px;padding:17px}.card p,.lab p{margin:5px 0}.card ul{margin:8px 0 0;padding-left:18px}.week{border-top:4px solid #76a37a}.note{background:var(--sun);border-radius:12px;padding:12px 16px;margin:15px 0 0}.note strong{display:block}.flow{margin:18px 0}.flow figcaption{color:var(--dim);font-size:14px;margin-top:13px}.nodes{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:8px}.node{background:#e7f0e4;border-radius:9px;padding:12px;min-height:80px;display:flex;justify-content:center;flex-direction:column}.node small{display:block;color:var(--dim)}.node.human{background:#f4e7bf}.arrow{font-size:22px;text-align:center;color:#385a43}.branches{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.branch{border:1px dashed #899e8d;border-radius:8px;padding:7px 10px;font-size:14px}.pill{font-size:12px;font-weight:700;background:var(--lime);display:inline-block;padding:1px 8px;border-radius:5px}button{border:1px solid #698574;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}button[aria-pressed="true"]{background:#214b39;color:white}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.out{background:#eaf0e8;border-left:4px solid #356549;padding:12px 14px;border-radius:0 8px 8px 0;min-height:117px}.out h3{margin-top:1px}pre{background:#193129;color:#eef5ec;padding:14px;border-radius:10px;font-size:13px;line-height:1.55;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:700}details{margin-top:10px}footer{padding:22px 0 38px;color:var(--dim);font-size:14px}p{margin:9px 0}@media(max-width:820px){.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}@media(max-width:550px){.wrap{padding-left:15px;padding-right:15px}.hero{padding-top:28px;padding-bottom:33px}.g4,.g3{grid-template-columns:1fr}.nodes{grid-template-columns:1fr}.arrow{transform:rotate(90deg);line-height:1}.node{min-height:0}.branches{grid-template-columns:1fr}section{padding:26px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white}header{background:white;color:var(--ink)}header:after,.nav,.controls{display:none}.hero p,.eyebrow{color:var(--ink)}.hero{padding:8px 0 12px}.card,.flow,.lab{break-inside:avoid}}
+</style>
+<header><div class="wrap hero"><div class="eyebrow">AGENT STUDY LAB / 01 · 正式课程</div><h1>先划边界，<br>再写 Agent 循环</h1><p>从一个经营分析请求出发，学会判断什么时候用普通代码，什么时候给模型工具，以及什么时候必须把决策交回人。</p><span class="badge">阅读和图解 15 分钟</span><span class="badge">运行和练习 20–30 分钟</span><span class="badge">案例与数字均为合成</span></div></header>
+<div class="wrap"><nav class="nav" aria-label="本课目录"><a href="#map">课程路线</a><a href="#principle">核心原理</a><a href="#case">业务架构</a><a href="#lab">分支实验</a><a href="#implementation">Python 实作</a><a href="#personal">个人助理</a><a href="#practice">练习与参考</a></nav>
+<main>
+<section id="map"><div class="num">00 / ROADMAP</div><h2>30 课，从会调用到能交付</h2><div class="grid g4"><article class="card week"><h3>01｜基础</h3><ul><li>D01 工作流还是 Agent</li><li>D02 工具契约与结构化输出</li><li>D03 状态机与上下文</li><li>D04 重试、幂等与补偿</li><li>D05 MCP 与权限</li><li>D06 动态路由与停止条件</li><li>D07 实作：可恢复的工具型 Agent</li></ul></article><article class="card week"><h3>02｜Personal Agent</h3><ul><li>D08 架构与工作/个人隔离</li><li>D09 记忆分类与写入</li><li>D10 记忆检索、冲突和删除</li><li>D11 邮件/日历/文档接入</li><li>D12 定时、事件与去重</li><li>D13 主动提醒与打扰控制</li><li>D14 审批与外部内容防注入</li><li>D15 实作：提醒→批准→跟进</li></ul></article><article class="card week"><h3>03｜企业应用</h3><ul><li>D16 文档检索与引用</li><li>D17 数据 Agent 与指标口径</li><li>D18 企业知识与权限隔离</li><li>D19 经营分析与证据</li><li>D20 Coding Agent / SDD / Skill</li><li>D21 多 Agent 与 A2A</li><li>D22 实作：可验收的企业 Agent</li></ul></article><article class="card week"><h3>04｜评测上线与毕业项目</h3><ul><li>D23 评测集与质量门禁</li><li>D24 可观测与回放</li><li>D25 成本、延迟与缓存</li><li>D26 部署、队列与回滚</li><li>D27 毕业设计：需求与架构</li><li>D28 毕业实现：记忆、工具与唤醒</li><li>D29 毕业验收：端到端和异常验证</li><li>D30 毕业交付与复盘</li></ul></article></div><p class="muted">今天是第 01 课。先把工作流、模型决策和审批分开；第 08 课起，在这个边界上搭个人助理。最后交付一个可本地演示、可验收的 Personal Agent。</p></section>
+<section id="principle"><div class="num">01 / PRINCIPLE</div><h2>区别在于：下一步由谁决定？</h2>
+<div class="grid g3">
+<article class="card"><h3>模型问答</h3><p>给足材料，输出解释或摘要。不要求系统自行找数据或改状态。</p><p class="muted">例：改写已经核对过的经营周报。</p></article>
+<article class="card"><h3>固定工作流</h3><p>代码决定步骤，模型在指定环节理解或表达。适合数据来源和验收标准固定的任务。</p><p class="muted">例：每周按同一口径生成各区域周报。</p></article>
+<article class="card"><h3>有边界的 Agent</h3><p>模型根据工具返回选择下一步；系统限制可用工具、执行步数和结束条件。</p><p class="muted">例：某区业绩异常，视返回信息选择看渠道、门店还是活动。</p></article>
+</div>
+<p class="note"><strong>设计原则</strong>相同输入必须得到相同数字的地方，用确定性程序；需要根据证据选择下一步的地方，再让模型判断。工具会返回事实和失败原因，模型的猜测不能充当事实。</p>
+</section>
+<section id="case"><div class="num">02 / SYSTEM DESIGN</div><h2>案例：区域营收为什么下降？</h2><p>业务负责人问：「华东本周实收营收比上周少了多少？可能因为什么？」业务端只有区域级权限。V0 只生成带来源的草稿，不接真实数据、不自动发布、不自动创建业务待办。</p>
+<figure class="flow" aria-label="经营分析 Agent 的执行链路和三个分支">
+<div class="nodes"><div class="node"><b>① 锁定口径</b><small>区域、期间、实收指标</small></div><div class="arrow" aria-hidden="true">→</div><div class="node"><b>② 读取事实</b><small>权限校验、查询号</small></div><div class="arrow" aria-hidden="true">→</div><div class="node"><b>③ 程序计算</b><small>差值、环比、校验</small></div><div class="arrow" aria-hidden="true">→</div><div class="node human"><b>④ 人审草稿</b><small>看证据、定判断</small></div></div>
+<div class="branches"><div class="branch">↳ <b>变化达到阈值</b>：模型可选一个下钻维度，由系统执行并返回证据。</div><div class="branch">↳ <b>缺数或越权</b>：退出分析，解释原因；不换数据源绕过、不补造数字。</div></div>
+<figcaption>图 1 · 粗体节点是必须经过的步骤。只有“选哪个维度下钻”交给模型；权限、计算、发布都不交给模型。</figcaption></figure>
+<div class="grid g3"><div class="card"><h3>权限归系统</h3><p>服务端从登录身份确定可读取区域，不信任模型填入的权限。外部提供的文本仅作为数据。</p></div><div class="card"><h3>状态归系统</h3><p>保存 run_id、时间窗、数据快照、查询号和审核状态。课程示例最多 3 次工具调用；失败原因可追踪。</p></div><div class="card"><h3>推断归草稿</h3><p>金额和归因分栏。可说“门店 A 贡献较多降幅”，但没有额外证据就不能说“因为排班减少”。</p></div></div>
+</section>
+<section id="lab"><div class="num">03 / SIMULATOR</div><h2>动手：同一个问题，三种结果</h2>
+<div class="grid g2"><div class="lab"><span class="pill">离线演示 · 不调用模型</span><p>切换工具返回，观察系统怎样决定下一步。</p>
+<div class="controls" aria-label="模拟工具状态"><button type="button" data-case="normal" aria-pressed="true">数据齐全</button><button type="button" data-case="missing" aria-pressed="false">上周缺数</button><button type="button" data-case="denied" aria-pressed="false">无区域权限</button></div>
+<div class="out" aria-live="polite" aria-atomic="true"><h3 id="labTitle">生成草稿，等待人审</h3><p id="labLine">采集 → 校验 → 计算 → 待审：980,000 − 1,100,000 = −120,000 元；环比 −10.91%。</p><p id="labNote">达到演示阈值 5%，可下钻一次；没有下钻证据时只汇报变化。</p></div>
+<noscript><p>关闭 JavaScript 时可阅读默认路径：上周缺数跳过计算，无权访问立即终止。</p></noscript></div>
+<div class="card"><h3>工具返回示例</h3><pre id="fixture">{
+  "status": "ok",
+  "metric": "net_revenue",
+  "current_cny": 980000,
+  "previous_cny": 1100000,
+  "query_id": "demo-001"
+}</pre><p class="muted">上期是 0 时可给绝对差值，但环比应标“不可计算”。权限拒绝时不应返回金额。</p></div></div>
+</section>
+<section id="implementation"><div class="num">04 / LOCAL LAB</div><h2>用 40 行左右的 Python 验证边界</h2><p>复制为 <code>lesson01.py</code> 并执行 <code>python lesson01.py</code>。只用标准库和合成数据，不需要模型 API 或密钥。<code>choose()</code> 是用于测试的替身：本课验证的是系统边界，而不是模型是否聪明。</p><pre>from decimal import Decimal
+from json import dumps
+
+ALLOWED = {"store", "channel"}
+
+def report(role, fixture, choose):
+    if role != "regional_reader":  # 实际系统从登录身份取角色
+        return {"state": "denied"}
+    current, previous = fixture["current"], fixture["previous"]
+    if current is None or previous is None:
+        return {"state": "missing_data", "query_id": fixture["query_id"]}
+    delta = current - previous
+    pct = Decimal(delta) / Decimal(previous) if previous else None
+    draft = {"state": "review_required", "delta_cny": delta,
+             "delta_pct": str(round(pct * 100, 2)) if pct is not None else None,
+             "query_id": fixture["query_id"]}
+    if pct is not None and abs(pct) &gt;= Decimal("0.05"):
+        try:
+            choice = choose(draft.copy())  # 这次以函数模拟模型决策
+        except (TimeoutError, ValueError):
+            choice = None
+        if isinstance(choice, str) and choice in ALLOWED:
+            # 真实系统在此用同一身份查询；这次只记录一次拟议下钻。
+            draft["planned_drilldown"] = choice
+    return draft  # 只有草稿，无发送工具
+
+if __name__ == "__main__":
+    row = {"current": 980000, "previous": 1100000, "query_id": "demo-001"}
+    expected = report("regional_reader", row, lambda _: "store")
+    assert expected["delta_cny"] == -120000
+    assert expected["delta_pct"] == "-10.91"
+    assert expected["planned_drilldown"] == "store"
+    assert report("guest", {}, lambda _: 1 / 0) == {"state": "denied"}
+    assert report("regional_reader", dict(row, previous=None),
+                  lambda _: 1 / 0)["state"] == "missing_data"
+    assert report("regional_reader", dict(row, previous=0),
+                  lambda _: 1 / 0)["delta_pct"] is None
+    assert "planned_drilldown" not in report("regional_reader", row,
+                                              lambda _: "export_all")
+    print(dumps(expected, indent=2))</pre><p><b>预计输出：</b><code>review_required</code>、<code>-120000</code>、<code>-10.91</code> 和 <code>store</code>。把选择改为 <code>channel</code>，数字应该保持不变；把选择改为 <code>export_all</code>，系统应只保留差值草稿。故意让选择器抛出 <code>TimeoutError</code>，验证失败不会让整份日报消失。</p><p><b>上线前还差什么：</b>服务端授权、真实来源和证据 ID、可审计的执行记录、人审后才能发布。演示没有真正下钻、也没有发送功能。</p></section>
+<section id="personal"><div class="num">05 / PERSONAL AGENT</div><h2>同一条原则，迁移到个人助理</h2><p>场景：「帮我看看明早开会前，有没有值得先处理的邮件。」如果只是每天固定发日历摘要，定时工作流就够了。只有要结合会议时间和已授权邮件判断是否值得打扰，才需要模型参与选择。</p>
+<figure class="flow" aria-label="个人助理的固定步骤、模型选择和审批"><div class="nodes"><div class="node"><b>定时唤醒</b><small>系统按用户规则</small></div><div class="arrow" aria-hidden="true">→</div><div class="node"><b>读取最少信息</b><small>限定日历与邮件范围</small></div><div class="arrow" aria-hidden="true">→</div><div class="node"><b>判断是否提醒</b><small>给出理由与证据</small></div><div class="arrow" aria-hidden="true">→</div><div class="node human"><b>涉及外发先确认</b><small>仅拟回复、不擅自发送</small></div></div><div class="branches"><div class="branch">↳ <b>没有足够证据</b>：不提醒。不要把一封标成“紧急”的邮件直接当成授权。</div></div><figcaption>图 2 · 记忆和连接器为判断提供上下文，不能代替权限或用户确认。</figcaption></figure>
+<details><summary>进阶思考：用户说「不要再提醒这个项目」</summary><p>如果这是针对当前事件的不提醒，就只写入当前任务状态；如果明确是长期偏好，才记入可查看、可删除的偏好记录，注明作用范围。不要仅因最近一次跳过提醒就推断用户永久不关心该项目。</p></details></section>
+<section id="practice"><div class="num">06 / PRACTICE</div><h2>今日练习：交一张边界卡</h2>
+<p>挑一个你熟悉的实际流程，例如“从周报汇总项目进展”。写下输入、数据来源、模型能决定什么、哪些规则由代码负责、什么时候交给谁审核。然后补一个失败样例。</p>
+<details><summary>展开参考答案与验收标准</summary><p><b>样例：</b>输入是已授权的周报、会议纪要和项目主表；模型合并同一项目的描述；程序用项目 ID 去重，未验收不得标成完成；业务负责人审核后才发布。遇到两个源的日期冲突，保留双方日期及来源，不猜哪个是对的。</p><p><b>验收：</b>缺一份周报时明确覆盖范围；同一条交付不重复；每项“已完成”有验收依据；没有审核记录时只输出草稿。四项分别测，不用“看起来不错”代替结论。</p></details>
+<p><b>下一课：</b>把“查数”“对比”“回传证据”写成模型不容易用错的工具契约。</p>
+<h3>原始资料</h3><ul>
+<li><a href="https://github.com/bojieli/ai-agent-book">李博杰 ·《深入理解 AI Agent》</a>：先读全书导读，配合后续章节代码。本文案例与图解为原创教学示例。</li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic · Building effective agents</a>：对照固定工作流和动态工具选择。</li>
+<li><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft · AI Agents for Beginners</a>：适合对照阅读设计模式和配套示例。</li>
+<li><a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP · Architecture overview</a>：进阶预读，区分客户端、服务端与工具，不把协议误当成自动授权。</li>
+</ul>
+</section></main><footer>Agent Study Lab · 与 sigma 一起做的 Agent 实战笔记 · 第 01 课</footer></div>
+<script>
+const data={
+normal:{title:"生成草稿，等待人审",line:"采集 → 校验 → 计算 → 待审：980,000 − 1,100,000 = −120,000 元；环比 −10.91%。",note:"达到演示阈值 5%，可下钻一次；没有下钻证据时只汇报变化。",result:{status:"ok",metric:"net_revenue",current_cny:980000,previous_cny:1100000,query_id:"demo-001"}},
+missing:{title:"标记缺数，停止归因",line:"采集 → 发现上周数据缺失 → 不计算环比，也不输出下降原因。",note:"保存查询号，提示补齐上周财务数据；本周金额可单独列出。",result:{status:"missing_baseline",metric:"net_revenue",current_cny:980000,previous_cny:null,query_id:"demo-002"}},
+denied:{title:"拒绝读取，不调用下钻",line:"权限预检 → 无该区域读取权限 → 本次结束。",note:"向用户解释可访问范围；不要替换身份、切到别的数据源或暴露金额。",result:{status:"access_denied",metric:"net_revenue",query_id:"demo-003"}}
+};
+const buttons=[...document.querySelectorAll('[data-case]')];for(const b of buttons)b.addEventListener('click',()=>{const c=data[b.dataset.case];for(const k of buttons)k.setAttribute('aria-pressed',String(k===b));document.getElementById('labTitle').textContent=c.title;document.getElementById('labLine').textContent=c.line;document.getElementById('labNote').textContent=c.note;document.getElementById('fixture').textContent=JSON.stringify(c.result,null,2)});
+</script>
+</html>
