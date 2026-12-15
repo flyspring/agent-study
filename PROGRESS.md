@@ -1,3 +1,7 @@
+# V4.1 研究课候选
+
+五章本地测试完成，等待 Pages 核对。见 COURSE_AUDIT.md 与 COURSE_GRAPH.md。未获用户确认前暂停批量改写。
+
 # 2026-12-15 · V4 短课上线
 
 [站点](https://flyspring.github.io/agent-study/) · [发布记录](https://github.com/flyspring/agent-study/actions/runs/49546495132)
