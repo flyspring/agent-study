@@ -1,43 +1,14 @@
-# Agent 实战学习：30 课
+# Agent Study V4.0 · 30 天智能体研习
 
-[在线课程目录](https://flyspring.github.io/agent-study/) · 每课约 35–50 分钟 · 支持手机阅读。
+[在线学习](https://flyspring.github.io/agent-study/) · [个人智能体](https://flyspring.github.io/agent-study/#51) · [实验室](https://flyspring.github.io/agent-study/#lab)
 
-**先原理，再实战。** D01–D14 先讲机制，用图解、情境题和可选实验检验理解。D15–D30 优先拆解有一手材料的海外前沿实践，再给可本地运行的最小实现和验收方法。清楚区分上线案例、演示与研究原型；Personal Agent 是主线之一。
+首发为 150 节短课，按天配套综合作业。每天按原理、架构、实验、案例、产品实践顺序阅读。进度、笔记和自测保存在当前浏览器，不跨设备同步。实验均使用本地模拟数据。
 
-## 第一阶段 · 原理
+## 原版长课
 
-- [D01 · 工作流还是 Agent：决策边界](lessons/01-agent-boundaries.html)
-- [D02 · 工具契约与结构化输出](lessons/02-tool-contracts.html)
-- D03 · 状态机、上下文与检查点
-- D04 · 计划、动态路由与停止条件
-- D05 · 重试、幂等与补偿
-- D06 · MCP：工具发现、上下文与授权边界
-- D07 · Personal Agent：架构与个人/工作隔离
-- D08 · Personal Agent：记忆的写入、检索与纠正
-- D09 · Personal Agent：事件、定时唤醒与主动性
-- D10 · Personal Agent：最小权限、人审与外部内容防注入
-- D11 · 文档 RAG：检索、引用与证据
-- D12 · Data Agent：指标口径、语义层与查询权限
-- D13 · 多 Agent / A2A：协作成本与适用边界
-- D14 · 评测、可观测性、成本与上线门槛
+- [决策边界](lessons/01-agent-boundaries.html)
+- [工具契约与结构化输出](lessons/02-tool-contracts.html)
 
-## 第二阶段 · 实战
+## 维护
 
-- D15 · 实战一：从零搭可恢复的工具型 Agent
-- D16 · 实战一：接入 MCP 并验证权限与失败恢复
-- D17 · 实战二：实现个人偏好记忆与可删除记录
-- D18 · 实战二：实现邮件与日历的最小只读接入
-- D19 · 实战二：定时、事件、去重与主动提醒
-- D20 · 实战二：做一个提醒→确认→跟进闭环
-- D21 · 实战三：搭建带引用的企业文档助理
-- D22 · 实战三：经营数据 Agent 与异常归因
-- D23 · 实战三：Coding Agent、SDD 与 Skill 复用
-- D24 · 实战三：质量门禁、自动评审与回归
-- D25 · 上线实作：可观测、限额、部署与回滚
-- D26 · 毕业项目：选场景、定架构与边界
-- D27 · 毕业项目：实现工具、记忆与唤醒
-- D28 · 毕业项目：实现审批并跑通端到端
-- D29 · 毕业项目：验证故障、权限与效果
-- D30 · 毕业项目：发布演示、复盘与课程索引
-
-案例练习使用公开资料或合成数据。各课附一手来源。
+从仓库根目录执行 `python -m http.server 8080`。入口为 index.html，数据、实验、阅读器都在 lessons/v4。保持脚本加载顺序，沿用现有 Pages 工作流。参见 CURRICULUM.md、QA_REPORT.md 和 DOT_HANDOFF.md。
